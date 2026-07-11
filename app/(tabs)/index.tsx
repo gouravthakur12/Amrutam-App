@@ -1,98 +1,124 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useFeatureFlags } from '@/src/shared/config/feature-flags';
+import { useLocalization } from '@/src/shared/config/localization';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const colorScheme = useColorScheme() ?? 'light';
+  const colors = Colors[colorScheme];
+  const lang = useLocalization((s) => s.lang);
+  const setLang = useLocalization((s) => s.setLang);
+  const t = useLocalization((s) => s.t);
+  const flags = useFeatureFlags((s) => s.flags);
+  const setFlag = useFeatureFlags((s) => s.setFlag);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>Amrutam Super App</Text>
+      <Text style={[styles.subtitle, { color: colors.textMuted }]}>Phase 2 wiring in progress</Text>
+
+      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}> 
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('language')}</Text>
+        <View style={styles.row}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Switch language to English"
+            style={[styles.toggleBtn, { borderColor: lang === 'en' ? colors.primary : colors.border, backgroundColor: lang === 'en' ? colors.primary : colors.surface }]}
+            onPress={() => setLang('en')}>
+            <Text style={[styles.toggleLabel, { color: lang === 'en' ? '#FFFFFF' : colors.text }]}>EN</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Switch language to Hindi"
+            style={[styles.toggleBtn, { borderColor: lang === 'hi' ? colors.primary : colors.border, backgroundColor: lang === 'hi' ? colors.primary : colors.surface }]}
+            onPress={() => setLang('hi')}>
+            <Text style={[styles.toggleLabel, { color: lang === 'hi' ? '#FFFFFF' : colors.text }]}>HI</Text>
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}> 
+        <Text style={[styles.cardTitle, { color: colors.text }]}>{t('featureFlags')}</Text>
+        <View style={styles.flagsWrap}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Toggle booking queue feature"
+            style={[styles.flagChip, { borderColor: flags.enableBookingQueue ? colors.primary : colors.border, backgroundColor: flags.enableBookingQueue ? colors.primary : colors.chipBg }]}
+            onPress={() => setFlag('enableBookingQueue', !flags.enableBookingQueue)}>
+            <Text style={[styles.flagText, { color: flags.enableBookingQueue ? '#FFFFFF' : colors.chipText }]}>Booking Queue</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Toggle wishlist feature"
+            style={[styles.flagChip, { borderColor: flags.enableWishlist ? colors.primary : colors.border, backgroundColor: flags.enableWishlist ? colors.primary : colors.chipBg }]}
+            onPress={() => setFlag('enableWishlist', !flags.enableWishlist)}>
+            <Text style={[styles.flagText, { color: flags.enableWishlist ? '#FFFFFF' : colors.chipText }]}>Wishlist</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Toggle attachment preview feature"
+            style={[styles.flagChip, { borderColor: flags.enableAttachmentPreview ? colors.primary : colors.border, backgroundColor: flags.enableAttachmentPreview ? colors.primary : colors.chipBg }]}
+            onPress={() => setFlag('enableAttachmentPreview', !flags.enableAttachmentPreview)}>
+            <Text style={[styles.flagText, { color: flags.enableAttachmentPreview ? '#FFFFFF' : colors.chipText }]}>Attachment Preview</Text>
+          </Pressable>
+        </View>
+      </View>
+
+      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>Architecture Layers</Text>
+        <Text style={[styles.cardBody, { color: colors.textMuted }]}>Presentation + Domain + Data + Platform</Text>
+      </View>
+
+      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>Scale Targets</Text>
+        <Text style={[styles.cardBody, { color: colors.textMuted }]}>5,000 doctors • 20,000 products • 10,000 records</Text>
+      </View>
+
+      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+        <Text style={[styles.cardTitle, { color: colors.text }]}>Implemented Tabs</Text>
+        <Text style={[styles.cardBody, { color: colors.textMuted }]}>Consultations, Shop, Health Records</Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FA',
+    paddingTop: 72,
+    paddingHorizontal: 16,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  title: {
+    fontSize: 30,
+    fontWeight: '800',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  subtitle: {
+    marginTop: 6,
+    marginBottom: 18,
+    fontSize: 15,
+    fontWeight: '600',
   },
+  card: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 14,
+    marginBottom: 10,
+  },
+  cardTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  cardBody: {
+    fontSize: 13,
+  },
+  row: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  toggleBtn: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
+  toggleLabel: { fontSize: 12, fontWeight: '700' },
+  flagsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
+  flagChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 7 },
+  flagText: { fontSize: 12, fontWeight: '700' },
 });

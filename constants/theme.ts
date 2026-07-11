@@ -1,29 +1,39 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
+    text: '#12263A',
+    textMuted: '#4D6277',
+    background: '#F5F7FA',
+    surface: '#FFFFFF',
+    border: '#E2E8F0',
+    inputBorder: '#DEE5ED',
+    primary: '#0E8D74',
+    tint: '#0E8D74',
     icon: '#687076',
     tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    tabIconSelected: '#0E8D74',
+    chipBg: '#FFFFFF',
+    chipText: '#334155',
+    sectionBg: '#F5F7FA',
+    error: '#8A1C1C',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
+    text: '#E8F0F7',
+    textMuted: '#8FA3B5',
+    background: '#0F1923',
+    surface: '#1A2634',
+    border: '#253347',
+    inputBorder: '#2C3E50',
+    primary: '#0E8D74',
+    tint: '#0E8D74',
     icon: '#9BA1A6',
     tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    tabIconSelected: '#0E8D74',
+    chipBg: '#1A2634',
+    chipText: '#C8D8E8',
+    sectionBg: '#0F1923',
+    error: '#A33A3A',
   },
 };
 

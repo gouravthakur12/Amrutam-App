@@ -41,3 +41,7 @@ app-example
 # generated native folders
 /ios
 /android
+
+# markdown files (keep only README.md)
+*.md
+!README.md
